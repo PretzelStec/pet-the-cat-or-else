@@ -1,0 +1,58 @@
+#root {
+  max-width: 1280px;
+  min-width: 1280px;
+  height: 100lvh;
+  margin: 0 auto;
+  background-color: #d1a25c;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 30px;
+}
+
+.copy-text-1 {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.copy-text-2 {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.copy-text-3 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.header-text-1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.header-text-2 {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.header-text-3 {
+  font-size: 52px;
+  font-weight: 900;
+}
+
+button {
+    width: 300px;
+    border: 2px solid var(--gray);
+    padding: 20px;
+    background-color: unset;
+}
+
+.cta-section {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+}
