@@ -1,5 +1,11 @@
 :root {
     --gray: #171717;
+    --warm-bg: #d1a25c;
+    --warm-bg-dark: #b8893f;
+    --accent: #e85d4a;
+    --accent-hover: #d44a38;
+    --text-dark: #2a1a0a;
+    --text-light: #f5e6d0;
 }
 
 *, *::before, *::after {
@@ -9,8 +15,12 @@
 }
 
 html, body {
-  background-color: #171717;
+  background-color: var(--gray);
   height: 100%;
   overflow: hidden;
   font-family: 'Monocraft', monospace;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
 }

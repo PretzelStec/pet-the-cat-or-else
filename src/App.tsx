@@ -11,7 +11,7 @@ function App() {
         if (kittyState === "BEING_PET") {
             const pettingTimeout = setTimeout(() =>{
                 setKittyState("VIBING");
-            }, 3500);
+            }, 5000);
 
             return () => clearTimeout(pettingTimeout);
         }
@@ -36,9 +36,27 @@ function App() {
   return (
     <>
         <div className="header-text-3">PET THE KITTY.. OR ELSE!</div>
-
-        {getKittySprite(kittyState)}
-
+        <div className="game-area">
+            <div className="kitty-stage" onClick={() => setKittyState("BEING_PET")}>
+                <div className="kitty-overlay">
+                    <KittySprite kittyState={kittyState} />
+                </div>
+            </div>
+            {kittyState === "BEING_PET" && (
+                <div className="petting-overlay">
+                    <PettingKitty />
+                </div>
+            )}
+            <div className="status-bar">
+                <span className="copy-text-2">Status:</span>
+                <span className={`copy-text-2 status-${kittyState.toLowerCase().replace('_', '-')}`}>
+                    {kittyState === "VIBING" && "Happy ~"}
+                    {kittyState === "BEING_PET" && "Purring !!"}
+                    {kittyState === "DYING" && "Needs attention !"}
+                    {kittyState === "DEAD" && "..."}
+                </span>
+            </div>
+        </div>
         <div className="cta-section">
             <button disabled={kittyState === "DEAD"} className="header-text-1" onClick={() => setKittyState("BEING_PET")}>Pet The Kitty</button>
         </div>
@@ -47,6 +65,7 @@ function App() {
 }
 
 function randomTimerBetweenFifteenAndThirtyMinutes(): number {
+    return 60_000;
     const oneSecond = 1_000;
     const oneMinute = 60 * oneSecond;
 
@@ -54,36 +73,36 @@ function randomTimerBetweenFifteenAndThirtyMinutes(): number {
 }
 
 function timerFor15Minutes(): number {
+    return 60_000;
     return (1_000 * 60) * 15;
 }
 
 function VibingKitty() {
-    return <img src="/vibing_kitty.gif" width="800px" height="800px"/>;
+    return <img src="/vibing_kitty_v2.gif" />;
 }
 
 function PettingKitty() {
-    return <img src={`/petting_kitty.gif?t=${Date.now()}`} width="800px" height="800px"/>;
+    return <img src={`/petting_kitty_v2.gif?t=${Date.now()}`} />;
 }
 
 function DyingKitty() {
-    return <img src="/dying_kitty.gif" width="800px" height="800px"/>;
+    return <img src="/dying_kitty_v2.gif" />;
 }
 
 function DeadKitty() {
-    return <img src="/dead_kitty.gif" width="800px" height="800px"/>;
+    return <img src="/dead_kitty_v2.gif" />;
 }
 
-function getKittySprite(kittyState: KittyState){
-    switch(kittyState) {
+function KittySprite(props: any){
+    switch(props.kittyState) {
         case "VIBING":
             return <VibingKitty />;
         case "BEING_PET":
-            return <PettingKitty key={Date.now()} />;
+            return <VibingKitty />;
         case "DYING":
             return <DyingKitty />;
         case "DEAD":
             return <DeadKitty />;
     }
 }
-
 export default App
